@@ -1,0 +1,7 @@
+# Load the OpenCode model provider without touching the profile's default model.
+# The plugin drives the signed-in local `opencode` CLI and exposes the models it
+# lists (OpenCode Zen free models, GitHub Copilot, …) as an ordinary DSH model
+# provider; no separate login flow or environment variable is required.
+- insert:
+    - id: opencode-provider
+      name: '@zjk01/dsh-connect-opencode'

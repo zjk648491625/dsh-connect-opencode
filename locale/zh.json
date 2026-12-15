@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "OpenCode",
+    "description": "把本机已登录 OpenCode 的模型作为常规模型接入：OpenCode 负责推理并在会话工作目录里运行自己的工具，Harness 负责对话、技能与调度。"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "OpenCode",
+    "description": "Exposes the models your signed-in OpenCode CLI offers as regular models: OpenCode reasons and runs its own tools in the Session working directory; the harness keeps the conversation, skills and scheduling."
+  }
+}
