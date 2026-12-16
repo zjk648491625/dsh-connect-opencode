@@ -28,6 +28,16 @@ npx dsh plugin --profile desktop add @zjk01/dsh-connect-opencode
 
 After the first load, enable the provider under **Settings → OpenCode** and pick a model in the picker.
 
+## Reasoning effort
+
+Supported. OpenCode selects a reasoning variant with `-m provider/model#variant`, and this plugin maps DSH's reasoning level straight onto it:
+
+- the available levels are inferred from the model name (`low` / `medium` / `high`, plus `xhigh` / `max` for the stronger reasoning models);
+- models that do not reason (embeddings, older models) show no level and never receive the parameter;
+- a `reasoning_effort` from DSH is resolved against the model's own ladder — anything above it clamps down to the nearest supported level, and `off` sends no suffix.
+
+Pick a model and the effort selector appears in the composer's model picker.
+
 ## How it works
 
 - The plugin starts a loopback-only OpenAI-compatible bridge on `127.0.0.1`.

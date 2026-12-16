@@ -28,6 +28,16 @@ npx dsh plugin --profile desktop add @zjk01/dsh-connect-opencode
 
 也可以在设置页的插件市场里安装。首次装载后，在 **设置 → OpenCode** 打开开关即可在模型选择器中使用。
 
+## 推理强度
+
+支持。OpenCode 用 `-m provider/model#variant` 选择推理档位，本插件把 DSH 的推理强度直接映射过去：
+
+- 按模型名推断可用档位（`low` / `medium` / `high`，强推理模型另有 `xhigh` / `max`）；
+- 非推理模型（embedding、老模型等）不显示档位，不会强行传参；
+- DSH 发来的 `reasoning_effort` 会换算成该模型支持的档位——超出的会向下夹到最接近的一档，`off` 则不传后缀。
+
+选好模型后，聊天框的模型选择器里就能选推理强度。
+
 ## 工作方式
 
 - 插件在 `127.0.0.1` 上起一个仅本机可见的 OpenAI 兼容桥；
